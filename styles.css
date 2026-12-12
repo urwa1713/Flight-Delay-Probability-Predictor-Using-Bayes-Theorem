@@ -1,0 +1,838 @@
+/* FlightInsight — Deep Indigo & Electric Blue Aviation Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --fi-bg-main: #080C24;
+    --fi-bg-sidebar: #080C20;
+    --fi-bg-surface: #141735;
+    --fi-bg-card: #10142E;
+    --fi-bg-card-alt: #171B38;
+    --fi-bg-elevated: #1B2041;
+    --fi-blue-primary: #0847F5;
+    --fi-blue-royal: #1648FF;
+    --fi-indigo: #2414D9;
+    --fi-violet: #3934E8;
+    --fi-text-primary: #F7F8FF;
+    --fi-text-secondary: #9397B5;
+    --fi-text-muted: #777C9E;
+    --fi-border: #24294A;
+    --fi-success: #10B981;
+    --fi-warning: #F59E0B;
+    --fi-danger: #EF4444;
+}
+
+html,
+body,
+[class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Main canvas */
+[data-testid="stAppViewContainer"] {
+    background-color: var(--fi-bg-main);
+    color: var(--fi-text-primary);
+}
+
+[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 3.1rem !important;
+}
+
+/* Keep upper-left sidebar toggle clearly visible with 3-line hamburger icon */
+[data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapsedControl"] button,
+button[aria-label="Open sidebar"],
+button[aria-label="Expand sidebar"] {
+    background-color: var(--fi-bg-card-alt) !important;
+    border: 1px solid var(--fi-border) !important;
+    border-radius: 10px !important;
+    color: var(--fi-text-primary) !important;
+    width: 38px !important;
+    height: 38px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[data-testid="stExpandSidebarButton"] span[data-testid="stIconMaterial"],
+button[aria-label="Open sidebar"] span[data-testid="stIconMaterial"],
+button[aria-label="Expand sidebar"] span[data-testid="stIconMaterial"] {
+    font-size: 0 !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+[data-testid="stExpandSidebarButton"] span[data-testid="stIconMaterial"]::before,
+button[aria-label="Open sidebar"] span[data-testid="stIconMaterial"]::before,
+button[aria-label="Expand sidebar"] span[data-testid="stIconMaterial"]::before {
+    content: "" !important;
+    display: block !important;
+    width: 18px !important;
+    height: 12px !important;
+    background: linear-gradient(to bottom,
+            #F7F8FF 0%, #F7F8FF 16%,
+            transparent 16%, transparent 42%,
+            #F7F8FF 42%, #F7F8FF 58%,
+            transparent 58%, transparent 84%,
+            #F7F8FF 84%, #F7F8FF 100%) !important;
+}
+
+[data-testid="stExpandSidebarButton"]:hover,
+button[aria-label="Open sidebar"]:hover {
+    background-color: var(--fi-blue-primary) !important;
+    border-color: var(--fi-blue-royal) !important;
+}
+
+[data-testid="stMainBlockContainer"],
+.block-container {
+    padding-top: 2.2rem !important;
+    padding-bottom: 2rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    max-width: 1400px;
+}
+
+/* ==========================================
+   COMPACT SIDEBAR (MATCHING REFERENCE)
+   ========================================== */
+
+[data-testid="stSidebar"] {
+    background-color: var(--fi-bg-sidebar) !important;
+    border-right: 1px solid var(--fi-border) !important;
+}
+
+@media (min-width: 769px) {
+    [data-testid="stSidebar"]:has(button[aria-expanded="true"]) {
+        width: 254px !important;
+        min-width: 254px !important;
+        max-width: 254px !important;
+    }
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding: 0.75rem 0.9rem 1.25rem 0.9rem !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.42rem !important;
+}
+
+.fi-sb-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 14px 6px;
+    margin-bottom: 4px;
+}
+
+.fi-sb-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--fi-blue-royal), var(--fi-indigo));
+    color: var(--fi-text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.fi-sb-name {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--fi-text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.fi-sb-sub {
+    font-size: 11px;
+    color: var(--fi-text-muted);
+    margin-top: 1px;
+}
+
+/* Force left-alignment on Streamlit sidebar buttons + circular icon badge */
+[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"],
+[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 6px 12px !important;
+    border-radius: 999px !important;
+    text-align: left !important;
+    transition: background 0.16s ease, color 0.16s ease !important;
+}
+
+[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"]>div,
+[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"]>div {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 10px !important;
+    text-align: left !important;
+}
+
+[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    color: var(--fi-text-secondary) !important;
+}
+
+[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"]:hover {
+    background: var(--fi-bg-card-alt) !important;
+    color: var(--fi-text-primary) !important;
+}
+
+[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] {
+    background: linear-gradient(90deg, var(--fi-blue-primary) 0%, var(--fi-blue-royal) 100%) !important;
+    border: none !important;
+    color: var(--fi-text-primary) !important;
+    font-weight: 600 !important;
+    box-shadow: 0 6px 18px rgba(8, 71, 245, 0.30) !important;
+}
+
+[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] span[data-testid="stIconMaterial"] {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    background-color: var(--fi-bg-card-alt) !important;
+    color: var(--fi-text-secondary) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    flex-shrink: 0 !important;
+}
+
+[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] span[data-testid="stIconMaterial"] {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    background-color: var(--fi-text-primary) !important;
+    color: var(--fi-blue-primary) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    flex-shrink: 0 !important;
+}
+
+[data-testid="stSidebar"] button p {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] p {
+    font-weight: 600 !important;
+    color: var(--fi-text-primary) !important;
+}
+
+.fi-sb-card {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #1648FF 0%, #0847F5 50%, #2414D9 100%);
+    color: var(--fi-text-primary);
+    box-shadow: 0 10px 24px rgba(8, 71, 245, 0.25);
+}
+
+.fi-sb-card-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--fi-text-primary);
+    color: var(--fi-blue-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.fi-sb-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fi-text-primary);
+    margin-bottom: 2px;
+}
+
+.fi-sb-card-text {
+    font-size: 11.5px;
+    color: rgba(247, 248, 255, 0.84);
+    line-height: 1.45;
+}
+
+.fi-sb-card-pill {
+    margin-top: 10px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(8, 12, 36, 0.30);
+    border: 1px solid rgba(247, 248, 255, 0.20);
+    font-size: 10.8px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--fi-text-primary);
+}
+
+/* ==========================================
+   COMPACT TOP HEADER
+   ========================================== */
+
+.fi-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(36, 41, 74, 0.55);
+}
+
+.fi-topbar-title {
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 700;
+    color: var(--fi-text-primary);
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.fi-topbar-sub {
+    font-size: 13px;
+    color: var(--fi-text-secondary);
+    margin: 3px 0 0 0;
+}
+
+.fi-topbar-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: var(--fi-bg-card-alt);
+    border: 1px solid var(--fi-border);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fi-text-secondary);
+    white-space: nowrap;
+}
+
+.fi-topbar-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--fi-blue-royal);
+}
+
+/* ==========================================
+   CARD SYSTEM (IMAGE 4 BENTO AESTHETIC)
+   ========================================== */
+
+.fi-card {
+    background: linear-gradient(180deg, var(--fi-bg-card-alt) 0%, var(--fi-bg-card) 100%);
+    border: 1px solid var(--fi-border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.fi-card-blue {
+    background: linear-gradient(145deg, #1648FF 0%, #0847F5 55%, #2414D9 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    color: var(--fi-text-primary);
+    box-shadow: 0 12px 28px rgba(8, 71, 245, 0.25);
+}
+
+.fi-card-dark-glow {
+    background: radial-gradient(circle at 75% 48%, rgba(36, 20, 217, 0.34) 0%, rgba(16, 20, 46, 0.98) 65%);
+    border: 1px solid var(--fi-border);
+    border-radius: 18px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.fi-card-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fi-text-muted);
+}
+
+.fi-card-blue .fi-card-eyebrow {
+    color: rgba(247, 248, 255, 0.78);
+}
+
+/* Featured NYC Dataset Card */
+.fi-featured-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.fi-airports-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.fi-airport-code {
+    font-size: clamp(22px, 2.3vw, 28px);
+    font-weight: 700;
+    color: var(--fi-text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.fi-airport-sub {
+    font-size: 11px;
+    color: var(--fi-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+}
+
+.fi-flight-track {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 90px;
+}
+
+.fi-track-line {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fi-track-solid {
+    flex: 1;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(22, 72, 255, 0.25), var(--fi-blue-royal));
+}
+
+.fi-track-dashed {
+    flex: 1;
+    border-top: 2px dashed rgba(147, 151, 181, 0.45);
+}
+
+.fi-track-caption {
+    font-size: 11px;
+    font-weight: 600;
+    color: #5E87FF;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.fi-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(147, 151, 181, 0.25);
+}
+
+.fi-meta-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fi-text-muted);
+}
+
+.fi-meta-val {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--fi-text-primary);
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+}
+
+.fi-featured-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 10px;
+}
+
+.fi-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--fi-bg-elevated);
+    border: 1px solid var(--fi-border);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--fi-text-primary);
+}
+
+/* KPI / Stat cards */
+.fi-kpi-card {
+    background: linear-gradient(180deg, var(--fi-bg-card-alt) 0%, var(--fi-bg-card) 100%);
+    border: 1px solid var(--fi-border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    height: 100%;
+}
+
+.fi-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.fi-kpi-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fi-text-secondary);
+}
+
+.fi-kpi-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.fi-kpi-value {
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 700;
+    color: var(--fi-text-primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    margin-bottom: 4px;
+}
+
+.fi-kpi-context {
+    font-size: 12px;
+    color: var(--fi-text-muted);
+    line-height: 1.4;
+}
+
+/* Section heading */
+.fi-section-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--fi-text-primary);
+    margin: 18px 0 4px 0;
+    letter-spacing: -0.01em;
+}
+
+.fi-section-sub {
+    font-size: 13px;
+    color: var(--fi-text-secondary);
+    margin: 0 0 12px 0;
+}
+
+/* Risk status banner */
+.fi-risk-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    margin: 10px 0 14px 0;
+}
+
+.fi-risk-low {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.40);
+    color: #34D399;
+}
+
+.fi-risk-moderate {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #FBBF24;
+}
+
+.fi-risk-high {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #F87171;
+}
+
+.fi-risk-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fi-risk-desc {
+    font-size: 12.5px;
+    color: var(--fi-text-secondary);
+}
+
+/* Insight callout */
+.fi-insight-box {
+    background: var(--fi-bg-card);
+    border: 1px solid var(--fi-border);
+    border-left: 3px solid var(--fi-blue-royal);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--fi-text-secondary);
+    line-height: 1.55;
+    margin-top: 10px;
+}
+
+/* Bayesian step cards */
+.fi-bayes-step {
+    background: var(--fi-bg-card);
+    border: 1px solid var(--fi-border);
+    border-top: 3px solid var(--fi-blue-royal);
+    border-radius: 14px;
+    padding: 14px 16px;
+    height: 100%;
+}
+
+.fi-bayes-step-num {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+}
+
+.fi-bayes-step-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--fi-text-primary);
+    margin-bottom: 6px;
+}
+
+.fi-bayes-step-val {
+    font-size: 21px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--fi-text-primary);
+    margin-bottom: 4px;
+}
+
+.fi-bayes-step-sub {
+    font-size: 12px;
+    color: var(--fi-text-muted);
+    line-height: 1.4;
+}
+
+/* Custom non-overlapping legend strip for Model Evaluation */
+.fi-split-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--fi-bg-card);
+    border: 1px solid var(--fi-border);
+    border-radius: 12px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+.fi-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--fi-text-secondary);
+}
+
+.fi-legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+/* Main content action buttons */
+[data-testid="stMain"] button[data-testid="stBaseButton-primary"] {
+    background: linear-gradient(90deg, var(--fi-blue-primary) 0%, var(--fi-blue-royal) 100%) !important;
+    border: none !important;
+    border-radius: 14px !important;
+    color: var(--fi-text-primary) !important;
+    font-weight: 600 !important;
+    min-height: 48px !important;
+    justify-content: flex-start !important;
+    padding: 8px 14px !important;
+}
+
+[data-testid="stMain"] button[data-testid="stBaseButton-primary"]>div,
+[data-testid="stMain"] button[data-testid="stBaseButton-secondary"]>div {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    text-align: left !important;
+}
+
+[data-testid="stMain"] button[data-testid="stBaseButton-secondary"] {
+    background-color: var(--fi-bg-card-alt) !important;
+    border: 1px solid var(--fi-border) !important;
+    border-radius: 14px !important;
+    color: var(--fi-text-primary) !important;
+    min-height: 48px !important;
+    justify-content: flex-start !important;
+    padding: 8px 14px !important;
+}
+
+[data-testid="stMain"] button[data-testid="stBaseButton-secondary"] span[data-testid="stIconMaterial"] {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    background-color: var(--fi-bg-elevated) !important;
+    color: var(--fi-blue-soft) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    flex-shrink: 0 !important;
+}
+
+[data-testid="stMain"] button[data-testid="stBaseButton-primary"] span[data-testid="stIconMaterial"] {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    background-color: var(--fi-text-primary) !important;
+    color: var(--fi-blue-primary) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    flex-shrink: 0 !important;
+}
+
+[data-testid="stMain"] button[data-testid="stBaseButton-secondary"]:hover {
+    background-color: var(--fi-bg-elevated) !important;
+    border-color: var(--fi-blue-royal) !important;
+}
+
+/* Native tabs & expanders */
+[data-testid="stTabs"] button[role="tab"] {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fi-text-secondary);
+    padding: 0.55rem 0.9rem;
+}
+
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+    color: var(--fi-text-primary);
+    font-weight: 600;
+}
+
+[data-testid="stExpander"] {
+    background-color: var(--fi-bg-card);
+    border: 1px solid var(--fi-border);
+    border-radius: 14px;
+}
+
+/* Chart container styling */
+[data-testid="stPlotlyChart"] {
+    background-color: var(--fi-bg-card);
+    border: 1px solid var(--fi-border);
+    border-radius: 16px;
+    padding: 8px 10px 4px 10px;
+    overflow: hidden;
+}
+
+/* Footer */
+.fi-footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--fi-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--fi-text-muted);
+}
+
+/* ==========================================
+   RESPONSIVE BREAKPOINTS (LAPTOP / TABLET / MOBILE)
+   ========================================== */
+
+@media (max-width: 900px) {
+    .fi-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    [data-testid="stMainBlockContainer"],
+    .block-container {
+        padding-left: 0.9rem !important;
+        padding-right: 0.9rem !important;
+        padding-top: 2.6rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+
+    .fi-topbar {
+        margin-bottom: 14px;
+    }
+
+    .fi-card,
+    .fi-card-blue,
+    .fi-card-dark-glow {
+        padding: 15px 16px;
+        border-radius: 16px;
+    }
+
+    .fi-airports-row {
+        gap: 8px;
+    }
+
+    .fi-flight-track {
+        min-width: 60px;
+    }
+
+    .fi-split-legend {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
